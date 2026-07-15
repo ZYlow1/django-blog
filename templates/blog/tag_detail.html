@@ -172,7 +172,7 @@
                                class="tag-link {% if tag.name == tag_name %}active{% endif %}"
                                title="{{ tag.name }} ({{ tag.post_count }} 篇文章)">
                                 #{{ tag.name }}
-                                <span class="badge bg-secondary ms-1">{{ tag.post_count }}</span>
+                                <span style="font-size:0.7rem;opacity:0.8;">{{ tag.post_count }}</span>
                             </a>
                         {% endfor %}
                     </div>
@@ -213,7 +213,7 @@
                             <div class="category-item">
                                 <a href="{{ category.get_absolute_url }}" class="text-decoration-none">
                                     <i class="fas fa-folder-open me-2"></i>{{ category.name }}
-                                    <span class="badge bg-primary ms-2">{{ category.post_set.count }}</span>
+                                    <span class="badge bg-primary ms-2">{{ category.post_count }}</span>
                                 </a>
                             </div>
                         {% endfor %}

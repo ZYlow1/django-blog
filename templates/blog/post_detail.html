@@ -46,43 +46,36 @@
 
                         <!-- 文章互动按钮 -->
                         <div class="post-actions mb-4">
-                            <div class="row">
-                                <div class="col-md-6">
-                                    <div class="action-buttons">
-                                        {% if user.is_authenticated %}
-                                            <button class="btn btn-outline-danger like-btn"
-                                                    data-post-id="{{ post.id }}"
-                                                    data-liked="false">
-                                                <i class="fas fa-heart"></i>
-                                                <span class="like-count">{{ post.get_like_count }}</span>
-                                            </button>
+                            <div class="d-flex align-items-center gap-3 flex-wrap">
+                                {% if user.is_authenticated %}
+                                    <button class="btn btn-outline-danger border-0 like-btn"
+                                            data-post-id="{{ post.id }}"
+                                            data-liked="false">
+                                        <i class="fas fa-heart"></i>
+                                        <span class="like-count">{{ post.get_like_count }}</span>
+                                    </button>
 
-                                            <button class="btn btn-outline-warning favorite-btn ms-2"
-                                                    data-post-id="{{ post.id }}"
-                                                    data-favorited="false">
-                                                <i class="fas fa-star"></i>
-                                                <span class="favorite-count">{{ post.get_favorite_count }}</span>
-                                            </button>
-                                        {% else %}
-                                            <span class="text-muted">
-                                            <i class="fas fa-heart"></i> {{ post.get_like_count }}
-                                            <i class="fas fa-star ms-3"></i> {{ post.get_favorite_count }}
-                                        </span>
-                                        {% endif %}
+                                    <button class="btn btn-outline-warning border-0 favorite-btn"
+                                            data-post-id="{{ post.id }}"
+                                            data-favorited="false">
+                                        <i class="fas fa-star"></i>
+                                        <span class="favorite-count">{{ post.get_favorite_count }}</span>
+                                    </button>
+                                {% else %}
+                                    <span class="text-muted">
+                                        <i class="fas fa-heart"></i> {{ post.get_like_count }}
+                                        <i class="fas fa-star ms-3"></i> {{ post.get_favorite_count }}
+                                    </span>
+                                {% endif %}
 
-                                        <button class="btn btn-outline-primary ms-2" onclick="scrollToComments()">
-                                            <i class="fas fa-comment"></i>
-                                            {{ post.comments.count }}
-                                        </button>
-                                    </div>
-                                </div>
-                                <div class="col-md-6 text-end">
-                                    <div class="share-buttons">
-                                        <button class="btn btn-outline-secondary btn-sm" onclick="sharePost()">
-                                            <i class="fas fa-share"></i> 分享
-                                        </button>
-                                    </div>
-                                </div>
+                                <button class="btn btn-outline-primary border-0" onclick="scrollToComments()">
+                                    <i class="fas fa-comment"></i>
+                                    {{ post.comments.count }}
+                                </button>
+
+                                <button class="btn btn-outline-secondary border-0" onclick="sharePost()">
+                                    <i class="fas fa-share"></i> 分享
+                                </button>
                             </div>
                         </div>
 
@@ -333,14 +326,23 @@
                 <div class="sidebar">
                     <h5><i class="fas fa-clock me-2"></i>最新文章</h5>
                     <div class="list-group list-group-flush">
-                        <!-- 这里可以添加最新文章的逻辑 -->
-                        <a href="#" class="list-group-item list-group-item-action border-0 px-0">
-                            <div class="d-flex w-100 justify-content-between">
-                                <h6 class="mb-1">示例文章标题</h6>
-                                <small>3天前</small>
+                        {% load blog_extras %}
+                        {% get_recent_posts 5 as recent_posts %}
+                        {% for post in recent_posts %}
+                            <a href="{{ post.get_absolute_url }}" class="list-group-item list-group-item-action border-0 px-0">
+                                <div class="d-flex w-100 justify-content-between">
+                                    <h6 class="mb-1">{{ post.title|truncatechars:30 }}</h6>
+                                    <small class="text-muted">{{ post.published_at|naturalday }}</small>
+                                </div>
+                                {% if post.excerpt %}
+                                    <p class="mb-1 text-muted small">{{ post.excerpt|truncatechars:60 }}</p>
+                                {% endif %}
+                            </a>
+                        {% empty %}
+                            <div class="text-muted text-center py-3">
+                                <p class="mb-0">暂无文章</p>
                             </div>
-                            <p class="mb-1">文章摘要内容...</p>
-                        </a>
+                        {% endfor %}
                     </div>
                 </div>
             </div>

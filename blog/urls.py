@@ -39,7 +39,6 @@ urlpatterns = [
     path('ajax/notifications/read-all/', views.mark_all_notifications_read, name='mark_all_notifications_read'),
     path('ajax/post/<int:post_id>/progress/save/', views.save_reading_progress, name='save_reading_progress'),
     path('ajax/post/<int:post_id>/progress/get/', views.get_reading_progress, name='get_reading_progress'),
-    path('ajax/subscribe/', views.subscribe_email, name='subscribe_email'),
     path('logout/', LogoutView.as_view(), name='logout'),
 ]
 

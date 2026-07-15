@@ -5,7 +5,7 @@ from django.utils.safestring import mark_safe
 from .models import (
     Category, Post, Comment, UserProfile, SiteSettings,
     PostLike, PostFavorite, CommentLike, UserFollow,
-    Notification, EmailSubscription, VisitorLog, ReadingProgress
+    Notification, VisitorLog, ReadingProgress
 )
 
 
@@ -169,24 +169,6 @@ class NotificationAdmin(admin.ModelAdmin):
         queryset.update(is_read=False)
         self.message_user(request, f'已标记 {queryset.count()} 条通知为未读')
     mark_as_unread.short_description = '标记为未读'
-
-
-@admin.register(EmailSubscription)
-class EmailSubscriptionAdmin(admin.ModelAdmin):
-    list_display = ['email', 'is_active', 'created_at']
-    list_filter = ['is_active', 'created_at']
-    search_fields = ['email']
-    actions = ['activate_subscriptions', 'deactivate_subscriptions']
-    
-    def activate_subscriptions(self, request, queryset):
-        queryset.update(is_active=True)
-        self.message_user(request, f'已激活 {queryset.count()} 个订阅')
-    activate_subscriptions.short_description = '激活选中的订阅'
-    
-    def deactivate_subscriptions(self, request, queryset):
-        queryset.update(is_active=False)
-        self.message_user(request, f'已停用 {queryset.count()} 个订阅')
-    deactivate_subscriptions.short_description = '停用选中的订阅'
 
 
 @admin.register(VisitorLog)

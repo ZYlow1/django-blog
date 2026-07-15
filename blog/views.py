@@ -6,11 +6,9 @@ from django.contrib.auth.decorators import login_required
 from django.http import JsonResponse
 from django.views.decorators.http import require_POST
 from django.contrib.auth.models import User
-from .models import Post, Category, Comment, SiteSettings, ReadingProgress, Notification, EmailSubscription, PostLike, PostFavorite, CommentLike, UserFollow
+from .models import Post, Category, Comment, SiteSettings, ReadingProgress, Notification, PostLike, PostFavorite, CommentLike, UserFollow
 from taggit.models import Tag
 import json
-import re
-import uuid
 from django.db import models
 from .utils import get_author_profile
 
@@ -233,7 +231,7 @@ def tag_detail_view(request, tag_slug):
 
 def archive_view(request):
     """归档视图"""
-    posts = Post.objects.filter(status='published').order_by('-published_at')
+    posts = Post.objects.filter(status='published', published_at__isnull=False).select_related('author', 'category').order_by('-published_at')
     
     # 获取统计信息
     total_posts = Post.objects.filter(status='published').count()
@@ -547,42 +545,4 @@ def get_reading_progress(request, post_id):
             'progress': 0,
             'last_position': 0
         })
-
-
-@require_POST
-def subscribe_email(request):
-    """邮件订阅"""
-    email = request.POST.get('email', '').strip()
-    
-    if not email:
-        return JsonResponse({
-            'success': False,
-            'message': '邮箱地址不能为空'
-        })
-    
-    # 简单的邮箱格式验证
-    if not re.match(r'^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$', email):
-        return JsonResponse({
-            'success': False,
-            'message': '邮箱格式不正确'
-        })
-    
-    subscription, created = EmailSubscription.objects.get_or_create(
-        email=email
-    )
-    
-    if created:
-        message = '订阅成功！'
-    else:
-        if subscription.is_active:
-            message = '您已经订阅过了'
-        else:
-            subscription.is_active = True
-            subscription.save()
-            message = '重新激活订阅成功！'
-    
-    return JsonResponse({
-        'success': True,
-        'message': message
-    })
 

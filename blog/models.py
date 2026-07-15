@@ -338,19 +338,6 @@ class Notification(models.Model):
         return f'{self.recipient.username} - {self.title}'
 
 
-class EmailSubscription(models.Model):
-    """邮件订阅模型"""
-    email = models.EmailField(unique=True, verbose_name='邮箱地址')
-    is_active = models.BooleanField(default=True, verbose_name='是否激活')
-    token = models.CharField(max_length=100, unique=True, verbose_name='验证令牌')
-    created_at = models.DateTimeField(auto_now_add=True, verbose_name='订阅时间')
-
-    class Meta:
-        verbose_name = '邮件订阅'
-        verbose_name_plural = '邮件订阅'
-
-    def __str__(self):
-        return self.email
 
 
 class VisitorLog(models.Model):

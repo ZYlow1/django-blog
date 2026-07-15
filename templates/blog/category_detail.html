@@ -142,8 +142,10 @@
                 <ul class="list-unstyled">
                     {% for cat in categories %}
                         <li class="{% if cat == category %}fw-bold text-primary{% endif %}">
-                            <a href="{{ cat.get_absolute_url }}">{{ cat.name }}</a>
-                            <span class="text-muted">({{ cat.post_set.count }})</span>
+                            <a href="{{ cat.get_absolute_url }}">
+                                {{ cat.name }}
+                                <span class="badge bg-primary ms-1" style="font-size:0.7rem;">{{ cat.post_count }}</span>
+                            </a>
                         </li>
                     {% endfor %}
                 </ul>

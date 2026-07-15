@@ -31,7 +31,7 @@
                 <div class="archive-timeline">
                     {% regroup posts by published_at.year as year_list %}
                     {% for year in year_list %}
-                        <div class="year-section mb-5">
+                        <div class="year-section mb-5" id="year-{{ year.grouper }}">
                             <h3 class="year-title">
                                 <i class="fas fa-calendar-alt me-2"></i>{{ year.grouper }} 年
                                 <span class="badge bg-primary ms-2">{{ year.list|length }} 篇</span>
@@ -41,7 +41,7 @@
                             {% for month in month_list %}
                                 <div class="month-section mb-4">
                                     <h4 class="month-title">
-                                        <i class="fas fa-calendar me-2"></i>{{ month.grouper|date:'m' }} 月
+                                        <i class="fas fa-calendar me-2"></i>{{ month.grouper|stringformat:"02d" }} 月
                                         <span class="badge bg-secondary ms-2">{{ month.list|length }} 篇</span>
                                     </h4>
                                     
@@ -193,7 +193,7 @@
                                class="tag-link"
                                title="{{ tag.name }} ({{ tag.post_count }} 篇文章)">
                                 #{{ tag.name }}
-                                <span class="badge bg-secondary ms-1">{{ tag.post_count }}</span>
+                                <span style="font-size:0.7rem;opacity:0.8;">{{ tag.post_count }}</span>
                             </a>
                         {% endfor %}
                     </div>
