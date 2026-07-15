@@ -279,16 +279,6 @@ body {
     transform: translateX(4px);
 }
 
-/* 侧边栏评论中的文章链接 */
-.sidebar-link {
-    color: var(--text-muted);
-    font-weight: 500;
-    transition: all 0.3s ease;
-}
-.sidebar-link:hover {
-    color: var(--primary-color);
-}
-
 /* 文章内容样式 */
 .post-content {
     font-size: 1.1rem;
@@ -590,10 +580,32 @@ footer a.text-muted:hover {
     color: var(--text-color);
 }
 
+/* 侧边栏内的列表组件与侧边栏背景融为一体 */
+.sidebar .list-group-item {
+    background-color: transparent;
+    color: var(--text-color);
+    border-left: 3px solid transparent;
+    padding-left: 12px;
+    transition: border-color 0.2s ease;
+}
+.sidebar .list-group-item:hover {
+    background-color: rgba(37, 99, 235, 0.05);
+    border-left-color: var(--primary-color);
+}
+
 [data-theme="dark"] .list-group-item {
     background-color: #1e293b;
     border-color: var(--border-color);
     color: var(--text-color);
+}
+
+[data-theme="dark"] .sidebar .list-group-item {
+    background-color: transparent;
+    border-left-color: transparent;
+}
+[data-theme="dark"] .sidebar .list-group-item:hover {
+    background-color: rgba(59, 130, 246, 0.1);
+    border-left-color: var(--primary-color);
 }
 
 [data-theme="dark"] .sidebar {
