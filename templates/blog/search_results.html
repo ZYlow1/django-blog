@@ -45,7 +45,7 @@
             <div class="col-lg-8">
                 <!-- 搜索结果列表 -->
                 {% for post in posts %}
-                    <article class="card mb-4 fade-in-up">
+                    <article class="card mb-4 fade-in-up" data-aos="fade-up" data-aos-delay="{% widthratio forloop.counter0 1 100 %}">
                         <div class="card-body">
                             <div class="row">
                                 {% if post.featured_image %}

@@ -47,7 +47,7 @@
                                     
                                     <div class="posts-list">
                                         {% for post in month.list %}
-                                            <div class="archive-post-item">
+                                            <div class="archive-post-item" data-aos="fade-up" data-aos-delay="{% widthratio forloop.counter0 1 50 %}">
                                                 <div class="post-date">
                                                     <div class="date-day">{{ post.published_at|date:'d' }}</div>
                                                     <div class="date-month">{{ post.published_at|date:'M' }}</div>

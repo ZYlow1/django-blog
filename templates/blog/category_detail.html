@@ -29,7 +29,7 @@
             <div class="row">
                 {% for post in posts %}
                     <div class="col-md-6 mb-4">
-                        <article class="card h-100 fade-in-up">
+                        <article class="card h-100 fade-in-up" data-aos="fade-up" data-aos-delay="{% widthratio forloop.counter0 1 100 %}">
                             {% if post.featured_image %}
                                 <img src="{{ post.featured_image.url }}" class="card-img-top" alt="{{ post.title }}">
                             {% else %}

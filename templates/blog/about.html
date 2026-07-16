@@ -8,7 +8,7 @@
     <div class="row justify-content-center">
         <div class="col-lg-8">
             <!-- 个人介绍卡片 -->
-            <div class="card mb-5">
+            <div class="card mb-5" data-aos="fade-up">
                 <div class="card-body text-center py-5">
                     {% if user_profile and user_profile.avatar %}
                         <img src="{{ user_profile.avatar.url }}" alt="头像" class="rounded-circle mb-4" width="150" height="150" style="object-fit: cover;">
@@ -80,7 +80,7 @@
             </div>
 
             <!-- 关于内容 -->
-            <div class="card mb-5">
+            <div class="card mb-5" data-aos="fade-up" data-aos-delay="100">
                 <div class="card-header">
                     <h3 class="mb-0">
                         <i class="fas fa-user me-2"></i>关于我
@@ -133,7 +133,7 @@
             </div>
 
             <!-- 技能展示 -->
-            <div class="card mb-5">
+            <div class="card mb-5" data-aos="fade-up" data-aos-delay="200">
                 <div class="card-header">
                     <h3 class="mb-0">
                         <i class="fas fa-code me-2"></i>技能水平
@@ -182,7 +182,7 @@
             </div>
 
             <!-- 时间线 -->
-            <div class="card">
+            <div class="card" data-aos="fade-up" data-aos-delay="300">
                 <div class="card-header">
                     <h3 class="mb-0">
                         <i class="fas fa-history me-2"></i>学习历程

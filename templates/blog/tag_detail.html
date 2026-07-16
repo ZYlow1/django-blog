@@ -30,7 +30,7 @@
             {% if posts %}
                 <div class="posts-list">
                     {% for post in posts %}
-                        <article class="card mb-4">
+                        <article class="card mb-4" data-aos="fade-up" data-aos-delay="{% widthratio forloop.counter0 1 100 %}">
                             <div class="row g-0">
                                 {% if post.featured_image %}
                                     <div class="col-md-4">
