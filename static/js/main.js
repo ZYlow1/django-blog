@@ -8,6 +8,11 @@ document.addEventListener('DOMContentLoaded', function() {
     initSmoothScrolling();
     initThemeToggle();
     initReadingProgress();
+
+    // 初始化 AOS（已从 base.html 初始化，这里只做后备配置）
+    if (typeof AOS !== 'undefined') {
+        AOS.refresh(); // 刷新 AOS 以检测动态内容
+    }
 });
 
 // 返回顶部按钮
@@ -349,7 +354,7 @@ function initReadingProgress() {
 // 通知系统
 function showNotification(message, type = 'info') {
     const notification = document.createElement('div');
-    notification.className = `notification notification-${type}`;
+    notification.className = `notification notification-${type} animate__animated animate__bounceIn`;
     notification.innerHTML = `
         <i class="fas fa-${type === 'success' ? 'check-circle' : type === 'error' ? 'exclamation-circle' : 'info-circle'} me-2"></i>
         ${message}
@@ -360,15 +365,17 @@ function showNotification(message, type = 'info') {
 
     document.body.appendChild(notification);
 
-    // 关闭按钮事件
+    // 移除动画类（关闭时不触发退出动画）
     notification.querySelector('.notification-close').addEventListener('click', function() {
-        notification.remove();
+        notification.classList.add('animate__fadeOut');
+        setTimeout(() => notification.remove(), 300);
     });
 
-    // 自动关闭
+    // 自动关闭改为淡出
     setTimeout(() => {
         if (notification.parentNode) {
-            notification.remove();
+            notification.classList.add('animate__fadeOut');
+            setTimeout(() => notification.remove(), 300);
         }
     }, 5000);
 }
@@ -398,4 +405,17 @@ function throttle(func, limit) {
         }
     };
 }
+
+// 页面初始加载动画
+document.addEventListener('DOMContentLoaded', function() {
+    // 主内容区域渐入
+    const main = document.querySelector('.main-content');
+    if (main) {
+        main.style.opacity = '0';
+        main.style.transition = 'opacity 0.5s ease';
+        requestAnimationFrame(() => {
+            main.style.opacity = '1';
+        });
+    }
+});
 
