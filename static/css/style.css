@@ -907,7 +907,6 @@ footer a.text-muted:hover {
     box-shadow: var(--shadow-lg);
     z-index: 9999;
     max-width: 400px;
-    animation: slideInRight 0.3s ease;
     border-left: 4px solid var(--primary);
 }
 .notification-success {
@@ -1395,7 +1394,6 @@ footer a.text-muted:hover {
     transition: all 0.3s ease;
 }
 .post-item:hover {
-    transform: translateY(-4px);
     box-shadow: var(--shadow-lg);
 }
 .follow-btn {
