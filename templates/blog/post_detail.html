@@ -8,11 +8,17 @@
 {% block meta_keywords %}{{ post.tags.all|join:', ' }}{% endblock %}
 
 {% block content %}
+    <style>
+        .post-content {
+            max-width: 720px;
+            margin: 0 auto;
+        }
+    </style>
     <div class="container">
         <div class="row">
             <!-- 主要内容区域 -->
             <div class="col-lg-8">
-                <article class="card">
+                <article class="card" data-aos="fade-up">
                     <!-- 文章头部 -->
                     <div class="card-header bg-transparent border-0 pt-4 pb-0">
                         <div class="post-meta mb-3">
@@ -109,7 +115,7 @@
 
                 <!-- 文章导航 -->
                 {% if previous_post or next_post %}
-                    <div class="card mt-4">
+                    <div class="card mt-4" data-aos="fade-up" data-aos-delay="200">
                         <div class="card-body">
                             <div class="row">
                                 {% if previous_post %}
@@ -162,7 +168,7 @@
                             <div class="row">
                                 {% for related_post in related_posts %}
                                     <div class="col-md-4 mb-3">
-                                        <div class="card h-100">
+                                        <div class="card h-100" data-aos="fade-up" data-aos-delay="{% widthratio forloop.counter0 1 100 %}">
                                             {% if related_post.featured_image %}
                                                 <img src="{{ related_post.featured_image.url }}" class="card-img-top"
                                                      alt="{{ related_post.title }}"
@@ -275,7 +281,7 @@
             <!-- 侧边栏 -->
             <div class="col-lg-4">
                 <!-- 目录 -->
-                <div class="sidebar sticky-top" style="top: 100px;">
+                <div class="sidebar sticky-top" style="top: 100px;" data-aos="fade-left" data-aos-delay="100">
                     <h5><i class="fas fa-list me-2"></i>文章目录</h5>
                     <div id="toc" class="toc">
                         <!-- 目录将通过JavaScript生成 -->
@@ -283,7 +289,7 @@
                 </div>
 
                 <!-- 作者信息 -->
-                <div class="sidebar">
+                <div class="sidebar" data-aos="fade-left" data-aos-delay="200">
                     <h5><i class="fas fa-user me-2"></i>作者信息</h5>
                     <div class="text-center">
                         {% if post.author.userprofile and post.author.userprofile.avatar %}
@@ -515,6 +521,8 @@
 
                                 if (data.liked) {
                                     this.classList.add('liked');
+                                    this.querySelector('i').classList.add('animate__animated', 'animate__heartBeat');
+                                    setTimeout(() => this.querySelector('i').classList.remove('animate__animated', 'animate__heartBeat'), 1000);
                                 } else {
                                     this.classList.remove('liked');
                                 }
