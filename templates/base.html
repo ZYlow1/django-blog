@@ -17,22 +17,58 @@
         <link rel="icon" type="image/x-icon" href="{{ site_settings.favicon.url }}">
     {% endif %}
 
+    <!-- Google Fonts Preconnect -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
     <!-- Bootstrap CSS -->
     <link href="{% static 'css/bootstrap.min.css' %}" rel="stylesheet">
 
     <!-- Font Awesome - 本地优化版本 -->
     <link rel="stylesheet" href="{% static 'css/fontawesome-optimized.css' %}">
 
-    <!-- Google Fonts - 本地备用字体 -->
+    <!-- 字体设置 -->
     <style>
-        /* 使用系统字体作为备用，避免外部字体加载 */
         body {
-            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+            font-family: 'Inter', 'Noto Sans SC', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
         }
     </style>
 
     <!-- Prism.js for code highlighting - 本地版本 -->
     <link href="{% static 'css/prism-tomorrow.min.css' %}" rel="stylesheet">
+
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+SC:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <!-- Animate.css -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css">
+
+    <!-- AOS CSS -->
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+
+    <!-- Tailwind CSS Play CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            primary: '#2563eb',
+            'primary-light': '#3b82f6',
+            'primary-dark': '#1d4ed8',
+            accent: '#f59e0b',
+            'accent-light': '#fbbf24',
+            surface: '#ffffff',
+            'surface-alt': '#f8fafc',
+          },
+          fontFamily: {
+            sans: ['Inter', 'Noto Sans SC', 'system-ui', 'sans-serif'],
+          },
+        },
+      },
+    }
+    </script>
 
     <!-- Custom CSS -->
     <link rel="stylesheet" href="{% static 'css/style.css' %}?v=2">
@@ -208,6 +244,9 @@
     </div>
 </footer>
 
+<!-- AOS Animation Library -->
+<script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+
 <!-- Bootstrap JS -->
 <script src="{% static 'js/bootstrap.bundle.min.js' %}"></script>
 
@@ -217,6 +256,19 @@
 
 <!-- Custom JS -->
 <script src="{% static 'js/main.js' %}"></script>
+
+<!-- AOS Initialization -->
+<script>
+    // 初始化 AOS 动画库
+    document.addEventListener('DOMContentLoaded', function() {
+        AOS.init({
+            duration: 800,
+            once: true,
+            offset: 100,
+            easing: 'ease-out-cubic',
+        });
+    });
+</script>
 
 <!-- Theme Toggle Script -->
 <script>
@@ -228,6 +280,7 @@
         // 从localStorage获取保存的主题
         const currentTheme = localStorage.getItem('theme') || 'light';
         document.documentElement.setAttribute('data-theme', currentTheme);
+        document.documentElement.classList.toggle('dark', currentTheme === 'dark');
         updateThemeIcon(currentTheme);
 
         // 主题切换事件
@@ -236,6 +289,7 @@
             const newTheme = currentTheme === 'dark' ? 'light' : 'dark';
 
             document.documentElement.setAttribute('data-theme', newTheme);
+            document.documentElement.classList.toggle('dark', newTheme === 'dark');
             localStorage.setItem('theme', newTheme);
             updateThemeIcon(newTheme);
 
